@@ -37,7 +37,7 @@
         <h2>about</h2>
         <p>Zanno is a small, open-source editor that lives in your terminal.
            No Electron, no GUI toolkit, no config file, no plugins. The release
-           binary on macOS is about 430 KB — no runtime beyond the terminal.</p>
+           binary on macOS is about 445 KB — no runtime beyond the terminal.</p>
         <p>Written in Rust, licensed under MIT. Best used in iTerm2, kitty,
            Alacritty, WezTerm or Windows Terminal. Run it as <code>zanno</code>
            or with the short alias <code>zn</code> — both are the same binary.</p>
@@ -51,7 +51,7 @@
           <li>Native clipboard on macOS / Windows / Linux, plus OSC 52 fallback for SSH</li>
           <li>Terminal-native paste (bracketed paste) — the terminal's own Cmd/Ctrl+V just works</li>
           <li>VSCode Dark+/Light+ inspired colors for Rust, Python, JS/TS, Go, C/C++, Java, JSON, Markdown, shell, YAML, TOML, HTML/CSS, SQL, Ruby, Swift and Kotlin</li>
-          <li>Find with live search and find-and-replace, both in scrollable modals</li>
+          <li>Find with live search and find-and-replace in modals, with match navigation by keyboard or wheel (F1 help is scrollable)</li>
           <li>Character count on the right side of the status bar</li>
           <li>Line numbers, status bar, undo/redo, auto-indent, prompt-based open/save</li>
           <li>Shift+arrow selection, PageUp/PageDown, Ctrl+Home/End</li>
@@ -72,7 +72,7 @@
         <p>If no prebuilt binary matches your platform, it falls back to building
            from source with <code>cargo install --git https://github.com/dnysaz/zanno</code>.</p>
         <p>Useful overrides:</p>
-        <pre><code>ZANNO_VERSION=v0.1.0 sh install.sh
+        <pre><code>ZANNO_VERSION=v0.1.1 sh install.sh
 ZANNO_INSTALL_DIR=/usr/local/bin sh install.sh</code></pre>
         <p>One-liner for Windows PowerShell:</p>
         <pre><code id="install-cmd-win">irm https://dnysaz.github.io/zanno-web/install.ps1 | iex</code></pre>
@@ -172,7 +172,7 @@ zanno --no-mouse          # disable mouse capture (some SSH setups)</code></pre>
     <hr>
 
     <footer>
-      <p>zanno v0.1.0 &middot; <span id="hits">000000</span> visits &middot; &copy; <span id="year"></span></p>
+      <p>zanno v0.1.1 &middot; <span id="hits">000000</span> visits &middot; &copy; <span id="year"></span></p>
       <p><a href="https://www.rust-lang.org/">built with rust</a> &middot;
          <a href="https://github.com/dnysaz/zanno">source on github</a> &middot;
          <a href="https://github.com/dnysaz/zanno/releases">download</a> &middot;
