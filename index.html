@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>zanno — a tiny terminal-first text editor</title>
+  <meta name="description" content="Zanno is a tiny, terminal-first text editor written in Rust, with mouse selection, clipboard support, find/replace modals, a zn alias and VSCode-like colors. Install it with curl -fsSL https://raw.githubusercontent.com/dnysaz/zanno/main/install.sh | sh">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <span class="logo" aria-hidden="true">zn</span>
+        <div>
+          <h1>zanno</h1>
+          <p class="tagline">a tiny terminal-first text editor.<br>nano, but with a mouse and colors.</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">about</a> &middot;
+        <a href="#features">features</a> &middot;
+        <a href="#install">install</a> &middot;
+        <a href="#usage">usage</a> &middot;
+        <a href="#keys">keys</a> &middot;
+        <a href="#find">find</a> &middot;
+        <a href="#notes">notes</a> &middot;
+        <a href="#license">license</a>
+      </nav>
+    </header>
+
+    <hr>
+
+    <main>
+      <section id="about">
+        <h2>about</h2>
+        <p>Zanno is a small, open-source editor that lives in your terminal.
+           No Electron, no GUI toolkit, no config file, no plugins. The release
+           binary on macOS is about 430 KB — no runtime beyond the terminal.</p>
+        <p>Written in Rust, licensed under MIT. Best used in iTerm2, kitty,
+           Alacritty, WezTerm or Windows Terminal. Run it as <code>zanno</code>
+           or with the short alias <code>zn</code> — both are the same binary.</p>
+      </section>
+
+      <section id="features">
+        <h2>features</h2>
+        <ul>
+          <li>Click to place the cursor, drag to select, scroll wheel to scroll</li>
+          <li><code>Ctrl/Cmd+C</code>, <code>Ctrl/Cmd+V</code>, <code>Ctrl/Cmd+X</code>, <code>Ctrl/Cmd+A</code></li>
+          <li>Native clipboard on macOS / Windows / Linux, plus OSC 52 fallback for SSH</li>
+          <li>Terminal-native paste (bracketed paste) — the terminal's own Cmd/Ctrl+V just works</li>
+          <li>VSCode Dark+/Light+ inspired colors for Rust, Python, JS/TS, Go, C/C++, Java, JSON, Markdown, shell, YAML, TOML, HTML/CSS, SQL, Ruby, Swift and Kotlin</li>
+          <li>Find with live search and find-and-replace, both in scrollable modals</li>
+          <li>Character count on the right side of the status bar</li>
+          <li>Line numbers, status bar, undo/redo, auto-indent, prompt-based open/save</li>
+          <li>Shift+arrow selection, PageUp/PageDown, Ctrl+Home/End</li>
+          <li>Automatic color-depth detection, with a 256-color fallback for older macOS Terminal.app</li>
+          <li>Short <code>zn</code> alias — run <code>zn notes.txt</code> instead of <code>zanno notes.txt</code></li>
+          <li>No config file, no plugins, no dependencies at runtime other than the binary</li>
+        </ul>
+      </section>
+
+      <section id="install">
+        <h2>install</h2>
+        <p>One-liner for macOS / Linux (downloads the prebuilt binary from the
+           latest GitHub release and installs <code>zanno</code> plus the
+           <code>zn</code> alias into <code>~/.cargo/bin</code>):</p>
+        <pre><code id="install-cmd">curl -fsSL https://raw.githubusercontent.com/dnysaz/zanno/main/install.sh | sh</code></pre>
+        <p><button data-copy="install-cmd" type="button">copy mac/linux</button>
+           <button id="invert" type="button">invert colors</button></p>
+        <p>If no prebuilt binary matches your platform, it falls back to building
+           from source with <code>cargo install --git https://github.com/dnysaz/zanno</code>.</p>
+        <p>Useful overrides:</p>
+        <pre><code>ZANNO_VERSION=v0.1.0 sh install.sh
+ZANNO_INSTALL_DIR=/usr/local/bin sh install.sh</code></pre>
+        <p>One-liner for Windows PowerShell:</p>
+        <pre><code id="install-cmd-win">irm https://raw.githubusercontent.com/dnysaz/zanno/main/install.ps1 | iex</code></pre>
+        <p><button data-copy="install-cmd-win" type="button">copy windows</button></p>
+        <p>From a local checkout:</p>
+        <pre><code>cd zanno
+./install.sh        # or: .\install.ps1 on Windows
+
+# or directly:
+cargo install --path . --force</code></pre>
+        <p>From source / custom target:</p>
+        <pre><code>cargo build --release
+./target/release/zanno --help</code></pre>
+        <p>Cargo puts the binary in <code>~/.cargo/bin</code>. If <code>zanno</code>
+           is not found, add that directory to your <code>PATH</code>.</p>
+        <p>Prebuilt archives for Linux x86_64, macOS arm64 and Windows x86_64 are
+           attached to every version tag by <code>.github/workflows/release.yml</code>.
+           Each archive contains both <code>zanno</code> and <code>zn</code>, and a
+           <code>checksums.txt</code> file is published alongside them. See the
+           <a href="https://github.com/dnysaz/zanno/releases">releases page</a>.</p>
+      </section>
+
+      <section id="usage">
+        <h2>usage</h2>
+        <pre><code>zanno                     # empty buffer
+zanno notes.txt           # open a file
+zn notes.txt              # same thing, short alias
+zanno --theme light       # VSCode Light+ palette
+zanno --no-mouse          # disable mouse capture (some SSH setups)</code></pre>
+        <p>The <code>zn</code> alias is a symlink created by <code>install.sh</code>
+           (or a copied <code>zn.exe</code> on Windows), so both names run exactly
+           the same binary.</p>
+      </section>
+
+      <section id="keys">
+        <h2>keys</h2>
+        <table>
+          <thead>
+            <tr><th>Key</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Ctrl/Cmd+S</td><td>Save (asks for a name for new files)</td></tr>
+            <tr><td>Ctrl/Cmd+O</td><td>Open file</td></tr>
+            <tr><td>Ctrl/Cmd+N</td><td>New buffer</td></tr>
+            <tr><td>Ctrl/Cmd+A</td><td>Select all</td></tr>
+            <tr><td>Ctrl/Cmd+F</td><td>Find (live search, modal)</td></tr>
+            <tr><td>Ctrl/Cmd+H</td><td>Find and replace (modal)</td></tr>
+            <tr><td>Ctrl/Cmd+C / Ctrl/Cmd+V</td><td>Copy / paste</td></tr>
+            <tr><td>Ctrl/Cmd+X</td><td>Cut</td></tr>
+            <tr><td>Ctrl/Cmd+Z</td><td>Undo (Ctrl/Cmd+Shift+Z redo)</td></tr>
+            <tr><td>Ctrl/Cmd+Q</td><td>Quit (twice if unsaved)</td></tr>
+            <tr><td>F1</td><td>Show help modal (keys, MIT license, scrollable)</td></tr>
+            <tr><td>F2 / F3</td><td>Replace one / replace all inside the find-replace modal</td></tr>
+            <tr><td>Click / drag / wheel</td><td>Cursor / selection / scrolling</td></tr>
+            <tr><td>Shift+arrows</td><td>Extend selection</td></tr>
+            <tr><td>Esc</td><td>Clear selection or cancel a prompt</td></tr>
+          </tbody>
+        </table>
+        <p>On macOS both Ctrl and Cmd work for the shortcuts.</p>
+      </section>
+
+      <section id="find">
+        <h2>find and replace</h2>
+        <p><code>Ctrl/Cmd+F</code> opens the Find modal; <code>Ctrl/Cmd+H</code>
+           opens Find and Replace. If text is selected when you open it, the
+           selection becomes the initial search term.</p>
+        <ul>
+          <li>Type to search live. Every match is highlighted; the active one uses a brighter color.</li>
+          <li><code>Enter</code> or <code>Down</code> jumps to the next match, <code>Up</code> to the previous one.</li>
+          <li><code>Tab</code> switches between the Find and Replace fields; in Find-only mode it toggles case sensitivity.</li>
+          <li><code>Ctrl/Cmd+R</code> replaces the active match; <code>Ctrl/Cmd+Shift+R</code> replaces all matches. <code>F2</code> and <code>F3</code> do the same if modifier combinations are awkward in your terminal.</li>
+          <li>The mouse wheel also moves between matches. <code>Esc</code> closes the modal.</li>
+        </ul>
+        <p>The character count (including line breaks) is displayed at the bottom
+           right of the status bar.</p>
+      </section>
+
+      <section id="notes">
+        <h2>notes</h2>
+        <ul>
+          <li>Mouse capture is a <strong>terminal feature</strong>. It works in iTerm2, kitty, Alacritty, WezTerm and Windows Terminal. Some older terminals don't report drag events; use <code>--no-mouse</code> and Shift+arrows there.</li>
+          <li>Copy uses the native clipboard first, then falls back to OSC 52, so copying from a remote SSH session still works in OSC-52-capable terminals.</li>
+          <li>Pasting with the terminal's own <code>Cmd/Ctrl+V</code> is handled by bracketed paste and does not need clipboard access at all.</li>
+          <li>Line wrapping is disabled while zanno is open, so long lines clip instead of breaking the layout.</li>
+          <li>Older macOS Terminal.app builds accept RGB escapes but approximate them into a dark palette. Zanno detects this and converts colors to 256-color values automatically.</li>
+          <li>Force a color mode with <code>ZANNO_COLOR=truecolor|256|16|none</code>, or disable colors completely with <code>NO_COLOR=1</code>.</li>
+        </ul>
+      </section>
+
+      <section id="license">
+        <h2>license</h2>
+        <p>MIT — use it, change it, ship it — just keep the notice. See the
+           <a href="https://github.com/dnysaz/zanno/blob/main/LICENSE">LICENSE</a>.</p>
+      </section>
+    </main>
+
+    <hr>
+
+    <footer>
+      <p>zanno v0.1.0 &middot; <span id="hits">000000</span> visits &middot; &copy; <span id="year"></span></p>
+      <p><a href="https://www.rust-lang.org/">built with rust</a> &middot;
+         <a href="https://github.com/dnysaz/zanno">source on github</a> &middot;
+         <a href="https://github.com/dnysaz/zanno/releases">download</a> &middot;
+         <a href="https://github.com/dnysaz/zanno-web">this site's source</a> &middot;
+         <a href="#about">top</a></p>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

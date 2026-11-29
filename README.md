@@ -1,0 +1,65 @@
+# zanno-web
+
+Static landing page for [zanno](https://github.com/dnysaz/zanno), a tiny
+terminal-first text editor written in Rust.
+
+The page content mirrors the zanno README: features, install, usage, keys,
+find/replace behavior, notes and MIT license. Keep the two in sync whenever
+zanno changes.
+
+## Install zanno
+
+### macOS / Linux
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dnysaz/zanno/main/install.sh | sh
+```
+
+This downloads the prebuilt binary for your OS/architecture from the latest
+GitHub release and installs `zanno` plus the `zn` alias into `~/.cargo/bin`.
+If no prebuilt binary matches, it falls back to
+`cargo install --git https://github.com/dnysaz/zanno`.
+
+```bash
+ZANNO_VERSION=v0.1.0 sh install.sh              # pin a version
+ZANNO_INSTALL_DIR=/usr/local/bin sh install.sh  # change destination
+```
+
+### Windows PowerShell
+
+```powershell
+irm https://raw.githubusercontent.com/dnysaz/zanno/main/install.ps1 | iex
+```
+
+### Local checkout
+
+```bash
+cd zanno
+./install.sh        # or: .\install.ps1 on Windows
+```
+
+or directly:
+
+```bash
+cargo install --path . --force
+```
+
+Prebuilt archives for Linux x86_64, macOS arm64 and Windows x86_64 are attached
+to every version tag. Each contains both `zanno` and `zn`, with `checksums.txt`
+alongside: https://github.com/dnysaz/zanno/releases
+
+## Preview locally
+
+No build step, no dependencies:
+
+```bash
+cd zanno-web
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+Files: `index.html`, `style.css`, `script.js`, `favicon.svg`.
+
+## License
+
+MIT, same as zanno.
