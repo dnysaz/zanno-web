@@ -1,0 +1,28 @@
+name: sync install scripts
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch canonical install scripts from zanno
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/dnysaz/zanno/main/install.sh -o install.sh
+          curl -fsSL https://raw.githubusercontent.com/dnysaz/zanno/main/install.ps1 -o install.ps1
+      - name: Commit changes if any
+        run: |
+          if ! git diff --quiet -- install.sh install.ps1; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add install.sh install.ps1
+            git commit -m "Sync install scripts from zanno"
+            git push
+          fi

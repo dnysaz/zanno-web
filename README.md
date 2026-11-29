@@ -1,18 +1,21 @@
 # zanno-web
 
 Static landing page for [zanno](https://github.com/dnysaz/zanno), a tiny
-terminal-first text editor written in Rust.
+terminal-first text editor written in Rust. Published at
+https://dnysaz.github.io/zanno-web/.
 
 The page content mirrors the zanno README: features, install, usage, keys,
 find/replace behavior, notes and MIT license. Keep the two in sync whenever
-zanno changes.
+zanno changes. The `install.sh` and `install.ps1` files here are copies of the
+canonical scripts in the zanno repo; `.github/workflows/sync-install.yml`
+refreshes them automatically every 6 hours (and can be run manually).
 
 ## Install zanno
 
 ### macOS / Linux
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/dnysaz/zanno/main/install.sh | sh
+curl -fsSL https://dnysaz.github.io/zanno-web/install.sh | sh
 ```
 
 This downloads the prebuilt binary for your OS/architecture from the latest
@@ -28,7 +31,7 @@ ZANNO_INSTALL_DIR=/usr/local/bin sh install.sh  # change destination
 ### Windows PowerShell
 
 ```powershell
-irm https://raw.githubusercontent.com/dnysaz/zanno/main/install.ps1 | iex
+irm https://dnysaz.github.io/zanno-web/install.ps1 | iex
 ```
 
 ### Local checkout
