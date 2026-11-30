@@ -24,7 +24,7 @@ If no prebuilt binary matches, it falls back to
 `cargo install --git https://github.com/dnysaz/zanno`.
 
 ```bash
-ZANNO_VERSION=v0.1.1 sh install.sh              # pin a version
+ZANNO_VERSION=v0.1.4 sh install.sh              # pin a version
 ZANNO_INSTALL_DIR=/usr/local/bin sh install.sh  # change destination
 ```
 
@@ -47,9 +47,12 @@ or directly:
 cargo install --path . --force
 ```
 
-Prebuilt archives for Linux x86_64, macOS arm64 and Windows x86_64 are attached
-to every version tag. Each contains both `zanno` and `zn`, with `checksums.txt`
-alongside: https://github.com/dnysaz/zanno/releases
+Prebuilt archives for Linux x86_64, macOS arm64, macOS x86_64 and Windows x86_64
+are attached to every version tag. Each contains both `zanno` and `zn`, with
+`checksums.txt` alongside: https://github.com/dnysaz/zanno/releases
+
+After the first install, `zanno update` (or `zn update`) upgrades to the latest
+release in place — no need to run the installer again.
 
 ## Preview locally
 

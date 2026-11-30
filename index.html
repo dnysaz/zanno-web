@@ -57,6 +57,7 @@
           <li>Shift+arrow selection, PageUp/PageDown, Ctrl+Home/End</li>
           <li>Automatic color-depth detection, with a 256-color fallback for older macOS Terminal.app</li>
           <li>Short <code>zn</code> alias — run <code>zn notes.txt</code> instead of <code>zanno notes.txt</code></li>
+          <li>Self-update: <code>zanno update</code> / <code>zn update</code> downloads the latest release in place</li>
           <li>No config file, no plugins, no dependencies at runtime other than the binary</li>
         </ul>
       </section>
@@ -72,7 +73,7 @@
         <p>If no prebuilt binary matches your platform, it falls back to building
            from source with <code>cargo install --git https://github.com/dnysaz/zanno</code>.</p>
         <p>Useful overrides:</p>
-        <pre><code>ZANNO_VERSION=v0.1.1 sh install.sh
+        <pre><code>ZANNO_VERSION=v0.1.4 sh install.sh
 ZANNO_INSTALL_DIR=/usr/local/bin sh install.sh</code></pre>
         <p>One-liner for Windows PowerShell:</p>
         <pre><code id="install-cmd-win">irm https://dnysaz.github.io/zanno-web/install.ps1 | iex</code></pre>
@@ -88,11 +89,16 @@ cargo install --path . --force</code></pre>
 ./target/release/zanno --help</code></pre>
         <p>Cargo puts the binary in <code>~/.cargo/bin</code>. If <code>zanno</code>
            is not found, add that directory to your <code>PATH</code>.</p>
-        <p>Prebuilt archives for Linux x86_64, macOS arm64 and Windows x86_64 are
-           attached to every version tag by <code>.github/workflows/release.yml</code>.
-           Each archive contains both <code>zanno</code> and <code>zn</code>, and a
-           <code>checksums.txt</code> file is published alongside them. See the
+        <p>Prebuilt archives for Linux x86_64, macOS arm64, macOS x86_64 and
+           Windows x86_64 are attached to every version tag by
+           <code>.github/workflows/release.yml</code>. Each archive contains both
+           <code>zanno</code> and <code>zn</code>, and a <code>checksums.txt</code>
+           file is published alongside them. See the
            <a href="https://github.com/dnysaz/zanno/releases">releases page</a>.</p>
+        <p>After the first install, just run <code>zanno update</code> (or
+           <code>zn update</code>) to upgrade to the latest release in place —
+           no need to run the installer again. On platforms without a prebuilt
+           archive it falls back to building from source with cargo.</p>
       </section>
 
       <section id="usage">
@@ -101,7 +107,8 @@ cargo install --path . --force</code></pre>
 zanno notes.txt           # open a file
 zn notes.txt              # same thing, short alias
 zanno --theme light       # VSCode Light+ palette
-zanno --no-mouse          # disable mouse capture (some SSH setups)</code></pre>
+zanno --no-mouse          # disable mouse capture (some SSH setups)
+zanno update              # update to the latest release (also: zn update)</code></pre>
         <p>The <code>zn</code> alias is a symlink created by <code>install.sh</code>
            (or a copied <code>zn.exe</code> on Windows), so both names run exactly
            the same binary.</p>
@@ -172,7 +179,7 @@ zanno --no-mouse          # disable mouse capture (some SSH setups)</code></pre>
     <hr>
 
     <footer>
-      <p>zanno v0.1.1 &middot; <span id="hits">000000</span> visits &middot; &copy; <span id="year"></span></p>
+      <p>zanno v0.1.4 &middot; <span id="hits">000000</span> visits &middot; &copy; <span id="year"></span></p>
       <p><a href="https://www.rust-lang.org/">built with rust</a> &middot;
          <a href="https://github.com/dnysaz/zanno">source on github</a> &middot;
          <a href="https://github.com/dnysaz/zanno/releases">download</a> &middot;
