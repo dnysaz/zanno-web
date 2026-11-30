@@ -10,15 +10,8 @@
 </head>
 <body>
   <div class="page">
-    <header class="hero">
-      <p class="eyebrow">terminal-first editor &middot; v0.1.9 &middot; MIT</p>
-      <h1>zanno</h1>
-      <p class="tagline">nano, but with a mouse and colors.<br>One small Rust binary — no Electron, no plugins, no config.</p>
-      <p class="hero-links">
-        <a href="#install">install in one line</a> &middot;
-        <a href="https://github.com/dnysaz/zanno/releases">download v0.1.9</a> &middot;
-        <a href="https://github.com/dnysaz/zanno">source</a>
-      </p>
+    <header class="topbar">
+      <a class="brand" href="#about"><span class="logo" aria-hidden="true">zn</span>zanno</a>
       <nav aria-label="sections">
         <a href="#about">about</a>
         <a href="#features">features</a>
@@ -29,7 +22,23 @@
         <a href="#notes">notes</a>
         <a href="#license">license</a>
       </nav>
+      <a class="top-cta" href="#install">get started</a>
     </header>
+
+    <section class="hero">
+      <p class="eyebrow">zanno v0.1.9 &middot; MIT licensed</p>
+      <h1>Better, faster editing.</h1>
+      <p class="tagline">Zanno is a small, open-source editor that lives in your terminal. Mouse selection, clipboard, find/replace and inline images — all in one Rust binary.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#install">install in one line</a>
+        <a class="button" href="https://github.com/dnysaz/zanno/releases">download v0.1.9</a>
+        <a class="button button-quiet" href="https://github.com/dnysaz/zanno">source</a>
+      </div>
+      <div class="hero-install">
+        <pre><code id="hero-install-cmd">curl -fsSL https://dnysaz.github.io/zanno-web/install.sh | sh</code></pre>
+        <button data-copy="hero-install-cmd" type="button">copy</button>
+      </div>
+    </section>
 
     <main>
       <section id="about">
