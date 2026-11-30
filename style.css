@@ -64,20 +64,28 @@ h1 {
   font-size: 20px;
 }
 
-.toplinks { margin: 0 0 14px; }
-
 hr {
   margin: 14px 0;
   border: 0;
   border-top: 1px solid var(--line);
 }
 
-nav {
+.navbar {
   margin: 10px 0;
   font-size: 17px;
 }
 
-nav a {
+.nav-primary {
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.nav-primary span {
+  padding: 0 3px;
+  color: var(--muted);
+}
+
+.nav-sections a {
   display: inline-block;
   margin: 0 14px 4px 0;
 }
@@ -159,5 +167,5 @@ footer p { margin: 3px 0; }
   body { padding: 16px 14px 32px; }
   h1 { font-size: 34px; }
   .tagline { font-size: 18px; }
-  nav a { margin-right: 10px; }
+  .nav-sections a { margin-right: 10px; }
 }
