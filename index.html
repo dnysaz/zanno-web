@@ -9,31 +9,46 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="page">
-    <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-    <header>
-      <div class="brand">
-        <span class="logo" aria-hidden="true">zn</span>
-        <div>
-          <h1>zanno</h1>
-          <p class="tagline">a tiny terminal-first text editor.<br>nano, but with a mouse and colors.</p>
-        </div>
+  <div class="site">
+    <header class="banner">
+      <span class="logo" aria-hidden="true">zn</span>
+      <div class="banner-copy">
+        <h1>zanno</h1>
+        <p class="tagline">a tiny terminal-first text editor.<br>nano, but with a mouse and colors.</p>
       </div>
-      <nav aria-label="sections">
-        <a href="#about">about</a>
-        <a href="#features">features</a>
-        <a href="#install">install</a>
-        <a href="#usage">usage</a>
-        <a href="#keys">keys</a>
-        <a href="#find">find</a>
-        <a href="#notes">notes</a>
-        <a href="#license">license</a>
-      </nav>
+      <span class="version">v0.1.9</span>
     </header>
 
-    <hr>
+    <nav class="toolbar" aria-label="sections">
+      <a href="#about">about</a>
+      <a href="#features">features</a>
+      <a href="#install">install</a>
+      <a href="#usage">usage</a>
+      <a href="#keys">keys</a>
+      <a href="#find">find</a>
+      <a href="#notes">notes</a>
+      <a href="#license">license</a>
+    </nav>
 
-    <main>
+    <div class="shell">
+      <aside>
+        <div class="sidebox">
+          <h3>download</h3>
+          <p><strong>v0.1.9</strong><br><a href="https://github.com/dnysaz/zanno/releases">binaries &amp; checksums</a></p>
+          <p><a href="#install">how to install</a><br><a href="#usage">usage</a></p>
+        </div>
+        <div class="sidebox">
+          <h3>quick facts</h3>
+          <p>written in rust<br>licensed MIT<br>no runtime</p>
+          <p><a href="https://github.com/dnysaz/zanno">source code</a></p>
+        </div>
+        <div class="sidebox">
+          <h3>visitors</h3>
+          <p class="counter"><span id="hits">000000</span></p>
+        </div>
+      </aside>
+
+      <main>
       <section id="about">
         <h2>about</h2>
         <p>Zanno is a small, open-source editor that lives in your terminal.
@@ -182,16 +197,15 @@ zanno update              # update to the latest release (also: zn update)</code
         <p>MIT — use it, change it, ship it — just keep the notice. See the
            <a href="https://github.com/dnysaz/zanno/blob/main/LICENSE">LICENSE</a>.</p>
       </section>
-    </main>
-
-    <hr>
+      </main>
+    </div>
 
     <footer>
-      <p>zanno v0.1.9 &middot; <span id="hits">000000</span> visits &middot; &copy; <span id="year"></span></p>
-      <p><a href="https://www.rust-lang.org/">built with rust</a> &middot;
-         <a href="https://github.com/dnysaz/zanno">source on github</a> &middot;
+      <p>zanno v0.1.9 &middot; &copy; <span id="year"></span> &middot; built with rust</p>
+      <p><a href="https://www.rust-lang.org/">rust</a> &middot;
+         <a href="https://github.com/dnysaz/zanno">source</a> &middot;
          <a href="https://github.com/dnysaz/zanno/releases">download</a> &middot;
-         <a href="https://github.com/dnysaz/zanno-web">this site's source</a> &middot;
+         <a href="https://github.com/dnysaz/zanno-web">site source</a> &middot;
          <a href="#about">top</a></p>
     </footer>
   </div>
