@@ -8,7 +8,7 @@
   --line: #000000;
   --panel: #f2f2f2;
   --button-hover: #e6e6e6;
-  --font-body: "Times New Roman", Times, serif;
+  --font-body: Verdana, Geneva, Tahoma, sans-serif;
 }
 
 body.inverted {
@@ -54,8 +54,8 @@ header { margin-bottom: 24px; }
 
 h1 {
   margin: 0;
-  font-size: 40px;
-  font-weight: normal;
+  font-size: 38px;
+  font-weight: bold;
   line-height: 1.15;
 }
 
@@ -94,8 +94,8 @@ h2 {
   margin: 28px 0 8px;
   padding-bottom: 3px;
   border-bottom: 1px solid var(--line);
-  font-size: 24px;
-  font-weight: normal;
+  font-size: 23px;
+  font-weight: bold;
 }
 
 p, ul { margin: 0 0 12px; }
