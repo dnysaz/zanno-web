@@ -43,17 +43,36 @@ a:hover { color: var(--hover); }
   margin: 0 auto;
 }
 
-header { margin-bottom: 20px; }
+.hero {
+  padding: 8px 0 4px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
 
 h1 {
   margin: 0;
-  font-size: 40px;
+  font-size: 48px;
   font-weight: normal;
+  line-height: 1.1;
 }
 
 .tagline {
-  margin: 4px 0 12px;
-  color: var(--muted);
+  max-width: 640px;
+  margin: 12px 0 16px;
+  color: var(--fg);
+  font-size: 21px;
+}
+
+.hero-links {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 nav {
@@ -146,5 +165,7 @@ footer p { margin: 2px 0; }
 
 @media (max-width: 520px) {
   body { padding: 16px 14px 28px; }
-  h1 { font-size: 34px; }
+  h1 { font-size: 38px; }
+  .tagline { font-size: 19px; }
+  .hero-links { font-size: 15px; }
 }
