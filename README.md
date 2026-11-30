@@ -54,8 +54,9 @@ are attached to every version tag. Each contains both `zanno` and `zn`, with
 After the first install, `zanno update` (or `zn update`) upgrades to the latest
 release in place — no need to run the installer again.
 
-Long lines soft-wrap on screen, `Ctrl/Cmd+Q` asks `Y`/`N` before discarding
-unsaved changes, and `zn image.jpg` opens an image inline in the terminal.
+Long lines soft-wrap on whole words with a right margin, `Ctrl/Cmd+Q` asks
+`Y`/`N` before discarding unsaved changes, and `zn image.jpg` opens a
+fullscreen, sharp image viewer inline in the terminal.
 
 ## Preview locally
 

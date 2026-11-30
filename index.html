@@ -52,9 +52,9 @@
           <li>Terminal-native paste (bracketed paste) — the terminal's own Cmd/Ctrl+V just works</li>
           <li>VSCode Dark+/Light+ inspired colors for Rust, Python, JS/TS, Go, C/C++, Java, JSON, Markdown, shell, YAML, TOML, HTML/CSS, SQL, Ruby, Swift and Kotlin</li>
           <li>Find with live search and find-and-replace in modals, with match navigation by keyboard or wheel (F1 help is scrollable)</li>
-          <li>Long lines wrap automatically to the next screen row instead of being clipped</li>
+          <li>Long lines wrap on whole words with a small right margin instead of being clipped</li>
           <li><code>Ctrl/Cmd+Q</code> asks <strong>Save changes? Y / N</strong> when the buffer is modified</li>
-          <li>Inline image viewer for <code>jpg</code>, <code>png</code>, <code>gif</code>, <code>webp</code> and more</li>
+          <li>Fullscreen inline image viewer for <code>jpg</code>, <code>png</code>, <code>gif</code>, <code>webp</code> and more</li>
           <li>Character count on the right side of the status bar</li>
           <li>Line numbers, status bar, undo/redo, auto-indent, prompt-based open/save</li>
           <li>Shift+arrow selection, PageUp/PageDown, Ctrl+Home/End</li>
@@ -169,8 +169,8 @@ zanno update              # update to the latest release (also: zn update)</code
           <li>Mouse capture is a <strong>terminal feature</strong>. It works in iTerm2, kitty, Alacritty, WezTerm and Windows Terminal. Some older terminals don't report drag events; use <code>--no-mouse</code> and Shift+arrows there.</li>
           <li>Copy uses the native clipboard first, then falls back to OSC 52, so copying from a remote SSH session still works in OSC-52-capable terminals.</li>
           <li>Pasting with the terminal's own <code>Cmd/Ctrl+V</code> is handled by bracketed paste and does not need clipboard access at all.</li>
-          <li>Long lines are soft-wrapped on screen; the file itself is not changed. Selection, mouse clicks and scrolling follow the wrapped rows.</li>
-          <li>Image files open in a viewer that draws them with colored half-block characters (<code>▀</code>), so it works in Terminal.app too — no native inline-image protocol needed.</li>
+          <li>Long lines are soft-wrapped on whole words with a two-column right margin; the file itself is not changed. Selection, mouse clicks and scrolling follow the wrapped rows.</li>
+          <li>Image files open in a fullscreen viewer drawn with colored half-block characters (<code>▀</code>). Images are never upscaled, so they stay sharp, and are centered with dark side bars when needed.</li>
           <li>Older macOS Terminal.app builds accept RGB escapes but approximate them into a dark palette. Zanno detects this and converts colors to 256-color values automatically.</li>
           <li>Force a color mode with <code>ZANNO_COLOR=truecolor|256|16|none</code>, or disable colors completely with <code>NO_COLOR=1</code>.</li>
         </ul>
