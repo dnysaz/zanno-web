@@ -56,8 +56,8 @@ release in place — no need to run the installer again.
 
 Long lines soft-wrap on whole words with a right margin, `Ctrl/Cmd+Q` asks
 `Y`/`N` before discarding unsaved changes, and `zn image.jpg` opens a
-fullscreen image viewer that fits the whole image by default (press `1` for
-native 1:1 pixels).
+fullscreen viewer: native iTerm2/Kitty/Sixel graphics where supported, with a
+colored half-block fallback for Terminal.app.
 
 ## Preview locally
 
