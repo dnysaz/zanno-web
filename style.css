@@ -11,7 +11,7 @@
   --primary-bg: #000000;
   --primary-fg: #ffffff;
   --page-width: 1040px;
-  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
 }
 
 body.inverted {
