@@ -24,7 +24,7 @@ If no prebuilt binary matches, it falls back to
 `cargo install --git https://github.com/dnysaz/zanno`.
 
 ```bash
-ZANNO_VERSION=v0.1.4 sh install.sh              # pin a version
+ZANNO_VERSION=v0.1.5 sh install.sh              # pin a version
 ZANNO_INSTALL_DIR=/usr/local/bin sh install.sh  # change destination
 ```
 
