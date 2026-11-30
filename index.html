@@ -6,15 +6,22 @@
   <title>zanno — a tiny terminal-first text editor</title>
   <meta name="description" content="Zanno is a tiny, terminal-first text editor written in Rust, with mouse selection, clipboard support, find/replace modals, a zn alias and VSCode-like colors. Install it with curl -fsSL https://dnysaz.github.io/zanno-web/install.sh | sh">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="page">
-    <header class="topbar">
-      <a class="brand" href="#about"><span class="logo" aria-hidden="true">zn</span>zanno</a>
+    <header>
+      <p class="kicker">zanno v0.1.9 &middot; MIT licensed</p>
+      <h1>zanno</h1>
+      <p class="tagline">a tiny terminal-first text editor.<br>nano, but with a mouse and colors.</p>
+      <p class="toplinks">
+        <a href="#install">install</a> &nbsp;&middot;&nbsp;
+        <a href="https://github.com/dnysaz/zanno/releases">download</a> &nbsp;&middot;&nbsp;
+        <a href="https://github.com/dnysaz/zanno">source</a>
+      </p>
+
+      <hr>
+
       <nav aria-label="sections">
         <a href="#about">about</a>
         <a href="#features">features</a>
@@ -25,23 +32,9 @@
         <a href="#notes">notes</a>
         <a href="#license">license</a>
       </nav>
-      <a class="top-cta" href="#install">get started</a>
-    </header>
 
-    <section class="hero">
-      <p class="eyebrow">zanno v0.1.9 &middot; MIT licensed</p>
-      <h1>Better, faster editing.</h1>
-      <p class="tagline">Zanno is a small, open-source editor that lives in your terminal. Mouse selection, clipboard, find/replace and inline images — all in one Rust binary.</p>
-      <div class="hero-actions">
-        <a class="button button-primary" href="#install">install in one line</a>
-        <a class="button" href="https://github.com/dnysaz/zanno/releases">download v0.1.9</a>
-        <a class="button button-quiet" href="https://github.com/dnysaz/zanno">source</a>
-      </div>
-      <div class="hero-install">
-        <pre><code id="hero-install-cmd">curl -fsSL https://dnysaz.github.io/zanno-web/install.sh | sh</code></pre>
-        <button data-copy="hero-install-cmd" type="button">copy</button>
-      </div>
-    </section>
+      <hr>
+    </header>
 
     <main>
       <section id="about">
