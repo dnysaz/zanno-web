@@ -52,6 +52,9 @@
           <li>Terminal-native paste (bracketed paste) — the terminal's own Cmd/Ctrl+V just works</li>
           <li>VSCode Dark+/Light+ inspired colors for Rust, Python, JS/TS, Go, C/C++, Java, JSON, Markdown, shell, YAML, TOML, HTML/CSS, SQL, Ruby, Swift and Kotlin</li>
           <li>Find with live search and find-and-replace in modals, with match navigation by keyboard or wheel (F1 help is scrollable)</li>
+          <li>Long lines wrap automatically to the next screen row instead of being clipped</li>
+          <li><code>Ctrl/Cmd+Q</code> asks <strong>Save changes? Y / N</strong> when the buffer is modified</li>
+          <li>Inline image viewer for <code>jpg</code>, <code>png</code>, <code>gif</code>, <code>webp</code> and more</li>
           <li>Character count on the right side of the status bar</li>
           <li>Line numbers, status bar, undo/redo, auto-indent, prompt-based open/save</li>
           <li>Shift+arrow selection, PageUp/PageDown, Ctrl+Home/End</li>
@@ -106,6 +109,7 @@ cargo install --path . --force</code></pre>
         <pre><code>zanno                     # empty buffer
 zanno notes.txt           # open a file
 zn notes.txt              # same thing, short alias
+zn image.jpg              # view an image inline in the terminal
 zanno --theme light       # VSCode Light+ palette
 zanno --no-mouse          # disable mouse capture (some SSH setups)
 zanno update              # update to the latest release (also: zn update)</code></pre>
@@ -130,7 +134,7 @@ zanno update              # update to the latest release (also: zn update)</code
             <tr><td>Ctrl/Cmd+C / Ctrl/Cmd+V</td><td>Copy / paste</td></tr>
             <tr><td>Ctrl/Cmd+X</td><td>Cut</td></tr>
             <tr><td>Ctrl/Cmd+Z</td><td>Undo (Ctrl/Cmd+Shift+Z redo)</td></tr>
-            <tr><td>Ctrl/Cmd+Q</td><td>Quit (twice if unsaved)</td></tr>
+            <tr><td>Ctrl/Cmd+Q</td><td>Quit (asks Y save / N discard / Esc cancel if unsaved)</td></tr>
             <tr><td>F1</td><td>Show help modal (keys, MIT license, scrollable)</td></tr>
             <tr><td>F2 / F3</td><td>Replace one / replace all inside the find-replace modal</td></tr>
             <tr><td>Click / drag / wheel</td><td>Cursor / selection / scrolling</td></tr>
@@ -138,7 +142,9 @@ zanno update              # update to the latest release (also: zn update)</code
             <tr><td>Esc</td><td>Clear selection or cancel a prompt</td></tr>
           </tbody>
         </table>
-        <p>On macOS both Ctrl and Cmd work for the shortcuts.</p>
+        <p>On macOS, zanno accepts both Ctrl and Cmd when the terminal forwards Cmd.
+           Terminal.app keeps Cmd+C/V/X for itself, so use Ctrl there (or a
+           terminal such as iTerm2/WezTerm that can forward the Cmd modifier).</p>
       </section>
 
       <section id="find">
@@ -163,7 +169,8 @@ zanno update              # update to the latest release (also: zn update)</code
           <li>Mouse capture is a <strong>terminal feature</strong>. It works in iTerm2, kitty, Alacritty, WezTerm and Windows Terminal. Some older terminals don't report drag events; use <code>--no-mouse</code> and Shift+arrows there.</li>
           <li>Copy uses the native clipboard first, then falls back to OSC 52, so copying from a remote SSH session still works in OSC-52-capable terminals.</li>
           <li>Pasting with the terminal's own <code>Cmd/Ctrl+V</code> is handled by bracketed paste and does not need clipboard access at all.</li>
-          <li>Line wrapping is disabled while zanno is open, so long lines clip instead of breaking the layout.</li>
+          <li>Long lines are soft-wrapped on screen; the file itself is not changed. Selection, mouse clicks and scrolling follow the wrapped rows.</li>
+          <li>Image files open in a viewer that draws them with colored half-block characters (<code>▀</code>), so it works in Terminal.app too — no native inline-image protocol needed.</li>
           <li>Older macOS Terminal.app builds accept RGB escapes but approximate them into a dark palette. Zanno detects this and converts colors to 256-color values automatically.</li>
           <li>Force a color mode with <code>ZANNO_COLOR=truecolor|256|16|none</code>, or disable colors completely with <code>NO_COLOR=1</code>.</li>
         </ul>
