@@ -8,8 +8,8 @@
   --line: #cccccc;
   --panel: #f6f6f6;
   --button-hover: #eaeaea;
-  --font-body: Arial, Helvetica, sans-serif;
-  --font-mono: "Courier New", Courier, monospace;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 body.inverted {
@@ -30,8 +30,8 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: 18px;
+  line-height: 1.6;
 }
 
 a:link { color: var(--link); }
@@ -47,7 +47,7 @@ header { margin-bottom: 20px; }
 
 h1 {
   margin: 0;
-  font-size: 32px;
+  font-size: 40px;
   font-weight: normal;
 }
 
@@ -57,16 +57,24 @@ h1 {
 }
 
 nav {
-  font-size: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 14px 0 24px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+  font-weight: 600;
 }
 
-nav a { margin: 0 2px; }
+nav a { margin: 0; }
 
 h2 {
   margin: 24px 0 8px;
   padding-bottom: 3px;
   border-bottom: 1px solid var(--line);
-  font-size: 22px;
+  font-size: 26px;
   font-weight: normal;
 }
 
@@ -82,13 +90,13 @@ pre {
   background: var(--panel);
   border: 1px solid var(--line);
   overflow-x: auto;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.45;
 }
 
 code {
   font-family: var(--font-mono);
-  font-size: 0.95em;
+  font-size: 1em;
 }
 
 button {
@@ -97,7 +105,7 @@ button {
   color: var(--fg);
   border: 1px solid var(--line);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 16px;
   cursor: pointer;
 }
 
@@ -110,7 +118,7 @@ table {
   width: 100%;
   margin-bottom: 12px;
   border-collapse: collapse;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 th, td {
@@ -131,12 +139,12 @@ footer {
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 footer p { margin: 2px 0; }
 
 @media (max-width: 520px) {
   body { padding: 16px 14px 28px; }
-  h1 { font-size: 28px; }
+  h1 { font-size: 34px; }
 }
