@@ -26,6 +26,8 @@ body.inverted {
 
 * { box-sizing: border-box; }
 
+html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
   padding: 0;
@@ -36,51 +38,57 @@ body {
   line-height: 1.45;
 }
 
-a:link { color: var(--link); text-decoration: underline; }
-a:visited { color: var(--visited); text-decoration: underline; }
-a:hover { color: var(--hover); text-decoration: underline; }
+a:link { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+a:visited { color: var(--visited); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: var(--hover); text-decoration: underline; text-underline-offset: 2px; }
 
 .page {
   width: 100%;
-  padding: 1.5rem 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.25rem 2rem 2rem;
 }
 
 .brand {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  text-align: center;
-  gap: 0.75rem;
-  padding: 1.5rem 0 0.5rem;
+  justify-content: center;
+  gap: 1rem;
+  text-align: left;
+  padding: 1rem 0 0.25rem;
 }
 
 .logo {
   display: inline-grid;
   place-items: center;
   flex: 0 0 auto;
-  width: 96px;
-  height: 96px;
+  width: 64px;
+  height: 64px;
   border: 1px solid var(--line);
   background: var(--logo-bg);
   color: var(--logo-fg);
   font-family: var(--font-mono);
-  font-size: 2.8rem;
+  font-size: 2rem;
   font-weight: bold;
   letter-spacing: -0.12em;
 }
 
 h1 {
   margin: 0;
-  font-size: 2.8rem;
+  font-size: 2.4rem;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
-.tagline { margin: 0.25rem 0 0; }
+.tagline { margin: 0.3rem 0 0; }
 
 nav {
-  margin-top: 1.25rem;
-  text-align: center;
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
   font-family: var(--font-mono);
   font-size: 0.9rem;
 }
@@ -88,28 +96,43 @@ nav {
 hr {
   border: 0;
   border-top: 1px solid var(--line);
-  margin: 1.25rem 0;
+  margin: 1rem 0 1.5rem;
 }
 
-section { margin-bottom: 1.5rem; }
+section { margin-bottom: 2rem; }
 
 h2 {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   border-bottom: 1px solid var(--line);
-  padding-bottom: 0.2rem;
-  margin-bottom: 0.6rem;
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.8rem;
 }
 
-ul { padding-left: 1.4rem; }
-li { margin-bottom: 0.3rem; }
+ul { padding-left: 1.3rem; }
+li { margin-bottom: 0.35rem; }
+
+@media (min-width: 700px) {
+  #features ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+
+code {
+  background: var(--panel);
+  padding: 0.05rem 0.3rem;
+}
 
 pre {
   background: var(--panel);
   border: 1px solid var(--line);
-  padding: 0.75rem;
+  padding: 0.85rem 1rem;
   overflow-x: auto;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
 }
+
+pre code { background: transparent; padding: 0; }
 
 code, pre, button {
   font-family: var(--font-mono);
@@ -124,6 +147,9 @@ button {
   cursor: pointer;
 }
 
+button + button { margin-left: 0.4rem; }
+button:hover { background: var(--fg); color: var(--bg); }
+button:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 button:active { transform: translateY(1px); }
 
 table {
@@ -149,9 +175,14 @@ footer {
 
 footer p { margin: 0.2rem 0; }
 
-@media (max-width: 520px) {
+@media (max-width: 620px) {
   .page { padding: 1rem; }
-  .brand { padding-top: 1rem; }
-  h1 { font-size: 2.2rem; }
-  .logo { width: 72px; height: 72px; font-size: 2rem; }
+  .brand {
+    flex-direction: column;
+    gap: 0.6rem;
+    text-align: center;
+    padding-top: 0.75rem;
+  }
+  h1 { font-size: 2.1rem; }
+  nav { gap: 0.25rem 0.75rem; }
 }
