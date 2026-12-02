@@ -74,7 +74,8 @@
         <h2>install</h2>
         <p>One-liner for macOS / Linux (downloads the prebuilt binary from the
            latest GitHub release and installs <code>zanno</code> plus the
-           <code>zn</code> alias into <code>~/.cargo/bin</code>):</p>
+           <code>zn</code> alias into <code>~/.cargo/bin</code>, adding that
+           directory to your shell profile so no manual PATH setup is needed):</p>
         <pre><code id="install-cmd">curl -fsSL https://dnysaz.github.io/zanno-web/install.sh | sh</code></pre>
         <p><button data-copy="install-cmd" type="button">copy mac/linux</button>
            <button id="invert" type="button">invert colors</button></p>
@@ -82,8 +83,10 @@
            from source with <code>cargo install --git https://github.com/dnysaz/zanno</code>.</p>
         <p>Useful overrides:</p>
         <pre><code>ZANNO_VERSION=v0.1.9 sh install.sh
-ZANNO_INSTALL_DIR=/usr/local/bin sh install.sh</code></pre>
-        <p>One-liner for Windows PowerShell:</p>
+ZANNO_INSTALL_DIR=/usr/local/bin sh install.sh
+ZANNO_NO_MODIFY_PATH=1 sh install.sh</code></pre>
+        <p>One-liner for Windows PowerShell (adds the install directory to your
+           user <code>PATH</code> automatically):</p>
         <pre><code id="install-cmd-win">irm https://dnysaz.github.io/zanno-web/install.ps1 | iex</code></pre>
         <p><button data-copy="install-cmd-win" type="button">copy windows</button></p>
         <p>From a local checkout:</p>
@@ -95,8 +98,10 @@ cargo install --path . --force</code></pre>
         <p>From source / custom target:</p>
         <pre><code>cargo build --release
 ./target/release/zanno --help</code></pre>
-        <p>Cargo puts the binary in <code>~/.cargo/bin</code>. If <code>zanno</code>
-           is not found, add that directory to your <code>PATH</code>.</p>
+        <p>Cargo puts the binary in <code>~/.cargo/bin</code>. The one-liner
+           installer adds that directory to your shell profile automatically;
+           if you install with <code>cargo install</code> directly, add it to
+           your <code>PATH</code> yourself.</p>
         <p>Prebuilt archives for Linux x86_64, macOS arm64, macOS x86_64 and
            Windows x86_64 are attached to every version tag by
            <code>.github/workflows/release.yml</code>. Each archive contains both

@@ -20,12 +20,14 @@ curl -fsSL https://dnysaz.github.io/zanno-web/install.sh | sh
 
 This downloads the prebuilt binary for your OS/architecture from the latest
 GitHub release and installs `zanno` plus the `zn` alias into `~/.cargo/bin`.
-If no prebuilt binary matches, it falls back to
-`cargo install --git https://github.com/dnysaz/zanno`.
+It also adds that directory to your shell profile, so new terminals can run
+`zanno` without any manual `PATH` setup. If no prebuilt binary matches, it
+falls back to `cargo install --git https://github.com/dnysaz/zanno`.
 
 ```bash
 ZANNO_VERSION=v0.1.9 sh install.sh              # pin a version
 ZANNO_INSTALL_DIR=/usr/local/bin sh install.sh  # change destination
+ZANNO_NO_MODIFY_PATH=1 sh install.sh            # do not touch shell profiles
 ```
 
 ### Windows PowerShell
@@ -33,6 +35,10 @@ ZANNO_INSTALL_DIR=/usr/local/bin sh install.sh  # change destination
 ```powershell
 irm https://dnysaz.github.io/zanno-web/install.ps1 | iex
 ```
+
+The PowerShell one-liner adds the install directory to your user `PATH`
+automatically. Set `$env:ZANNO_NO_MODIFY_PATH = "1"` before running it to skip
+that step.
 
 ### Local checkout
 
