@@ -24,6 +24,13 @@ It also adds that directory to your shell profile, so new terminals can run
 `zanno` without any manual `PATH` setup. If no prebuilt binary matches, it
 falls back to `cargo install --git https://github.com/dnysaz/zanno`.
 
+> **Using the same terminal right after installing?** The installer writes the
+> new `PATH` into your shell profile, but the shell you launched it from has
+> already read the old profile. Run `source ~/.bashrc` (zsh:
+> `source ~/.zshrc`, fish: `source ~/.config/fish/conf.d/zanno.fish`), or open a
+> new terminal. This is only needed once; later logins load the `PATH`
+> automatically.
+
 ```bash
 ZANNO_VERSION=v0.1.9 sh install.sh              # pin a version
 ZANNO_INSTALL_DIR=/usr/local/bin sh install.sh  # change destination
